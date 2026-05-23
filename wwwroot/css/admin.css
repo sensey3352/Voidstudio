@@ -1,0 +1,171 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial;
+    display: flex;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #0d0d0d;
+    border-right: 1px solid #ff1493;
+    padding: 40px 20px;
+    position: fixed;
+}
+
+.logo {
+    color: #ff1493;
+    font-size: 42px;
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+    .menu a {
+        color: white;
+        text-decoration: none;
+        padding: 15px;
+        border: 1px solid #ff1493;
+        border-radius: 12px;
+        transition: .3s;
+    }
+
+        .menu a:hover {
+            background: #ff1493;
+            color: black;
+        }
+
+.main {
+    margin-left: 260px;
+    padding: 40px;
+    width: 100%;
+}
+
+.topbar {
+    margin-bottom: 40px;
+}
+
+.title {
+    font-size: 42px;
+    color: #ff1493;
+}
+
+h2 {
+    margin: 40px 0 20px;
+    color: #ff1493;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+input {
+    padding: 15px;
+    background: #111;
+    border: 1px solid #ff1493;
+    color: white;
+    border-radius: 10px;
+}
+
+button {
+    padding: 15px;
+    background: black;
+    color: #ff1493;
+    border: 1px solid #ff1493;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    button:hover {
+        background: #ff1493;
+        color: black;
+    }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+}
+
+th, td {
+    border: 1px solid #ff1493;
+    padding: 15px;
+    text-align: left;
+}
+
+img {
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 18px;
+    background: #0d0d0d;
+    border: 1px solid #ff1493;
+    color: white;
+    border-radius: 12px;
+    font-size: 18px;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+select {
+    background-image: linear-gradient(45deg, transparent 50%, #ff1493 50%), linear-gradient(135deg, #ff1493 50%, transparent 50%);
+    background-position: calc(100% - 25px) calc(1em + 5px), calc(100% - 20px) calc(1em + 5px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+    select:hover {
+        box-shadow: 0 0 10px #ff1493;
+    }
+
+    select:focus {
+        box-shadow: 0 0 15px #ff1493;
+        border-color: #ff1493;
+    }
+
+input[type="file"] {
+    width: 100%;
+    padding: 18px;
+    background: #0d0d0d;
+    border: 1px solid #ff1493;
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    input[type="file"]::file-selector-button {
+        background: black;
+        border: 1px solid #ff1493;
+        color: #ff1493;
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-right: 15px;
+        transition: 0.3s;
+    }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #ff1493;
+            color: black;
+            box-shadow: 0 0 15px #ff1493;
+        }

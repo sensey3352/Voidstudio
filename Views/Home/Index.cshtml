@@ -1,4 +1,6 @@
-﻿
+﻿```html id="m8x2k4"
+@using VoidStudio.Models
+@model HomeViewModel
 <header>
 
     <div class="navbar">
@@ -9,7 +11,7 @@
 
         <nav>
             <a href="#home">Головна</a>
-            <a href="#gallery">Галерея робіт</a>
+            <a href="#gallery">Галерея</a>
             <a href="#reviews">Відгуки</a>
             <a href="#booking">Запис</a>
         </nav>
@@ -20,8 +22,6 @@
 
 </header>
 
-<!-- ===== HOME ===== -->
-
 <section class="home" id="home">
 
     <div class="home-text">
@@ -31,13 +31,14 @@
         </h1>
 
         <p>
-            Тату студія у темному естетичному стилі.
-            Індивідуальні ескізи, професійні майстри та атмосфера,
-            яку неможливо забути.
+            VOID Tattoo Studio — це простір, де мистецтво зустрічається з індивідуальністю. Ми створюємо татуювання, які не просто прикрашають тіло, а розповідають історії, відображають характер і внутрішній світ кожного клієнта.
+            Наша команда — це досвідчені майстри, які працюють у різних стилях: від мінімалізму та fine line до складного реалізму та blackwork. Ми приділяємо особливу увагу деталям, стерильності та комфорту, щоб кожен сеанс був максимально безпечним і приємним.
+            У VOID ми віримо, що тату — це не тренд, а мистецтво на все життя. Тому кожен ескіз створюється індивідуально, з урахуванням ваших ідей та побажань.
+            Ми не просто робимо татуювання — ми створюємо візуальні історії, які залишаються з вами назавжди.
         </p>
 
         <a href="#booking" class="btn">
-            Записатись на сеанс
+            Записатись
         </a>
 
     </div>
@@ -46,31 +47,25 @@
 
 </section>
 
-<!-- ===== GALLERY ===== -->
-
 <section id="gallery">
 
     <h2>Майстри</h2>
 
     <div class="artists">
 
-        <div class="artist-card">
-            <div class="artist-photo"></div>
-            <h3>Дарія</h3>
-            <p>Fine Line / Minimalism</p>
-        </div>
+        @foreach (var artist in Model.Artists)
+        {
+            <div class="artist-card">
 
-        <div class="artist-card">
-            <div class="artist-photo"></div>
-            <h3>Максим</h3>
-            <p>Blackwork / Realism</p>
-        </div>
+                <img src="@artist.ImageUrl"
+                     alt="@artist.Name">
 
-        <div class="artist-card">
-            <div class="artist-photo"></div>
-            <h3>Анна</h3>
-            <p>Neo Traditional</p>
-        </div>
+                <h3>@artist.Name</h3>
+
+                <p>@artist.Style</p>
+
+            </div>
+        }
 
     </div>
 
@@ -78,18 +73,19 @@
 
     <div class="gallery-grid">
 
-        <div class="gallery-item"></div>
-        <div class="gallery-item"></div>
-        <div class="gallery-item"></div>
-        <div class="gallery-item"></div>
-        <div class="gallery-item"></div>
-        <div class="gallery-item"></div>
+        @foreach (var work in Model.TattooWorks)
+        {
+            <div class="gallery-item"
+                 onclick="openModal('@work.ImageUrl', '@work.Description', '@work.Artist.Name')">
+
+                <img src="@work.ImageUrl" />
+
+            </div>
+        }
 
     </div>
 
 </section>
-
-<!-- ===== REVIEWS ===== -->
 
 <section id="reviews">
 
@@ -97,69 +93,99 @@
 
     <div class="reviews-container">
 
-        <div class="review">
-            <h3>Олена</h3>
+        @foreach (var review in Model.Reviews)
+        {
+            <div class="review-card">
 
-            <div class="stars">
-                ★★★★★
+                <h3>@review.UserName</h3>
+
+                <div class="stars">
+
+                    @for (int i = 0; i < review.Rating; i++)
+                    {
+                        <span>★</span>
+                    }
+
+                </div>
+
+                <p>@review.Text</p>
+
             </div>
+        }
 
-            <p>
-                Дуже атмосферна студія та неймовірна якість роботи.
-                Все виглядає навіть краще, ніж я очікувала.
-            </p>
-        </div>
+    </div>
 
-        <div class="review">
-            <h3>Ігор</h3>
+    <button id="openReviewModal">
+        Додати відгук
+    </button>
 
-            <div class="stars">
-                ★★★★★
-            </div>
+    <div class="review-modal" id="reviewModal">
 
-            <p>
-                Максим зробив ідеальний реалізм.
-                Стерильність, атмосфера та сервіс на високому рівні.
-            </p>
-        </div>
+        <div class="review-box">
 
-        <div class="review">
-            <h3>Катерина</h3>
+            <h2>Новий відгук</h2>
 
-            <div class="stars">
-                ★★★★★
-            </div>
+            <form method="post"
+                  action="/Home/CreateReview">
 
-            <p>
-                Найкраща студія в якій я була.
-                Обов’язково повернусь ще.
-            </p>
+                <input type="text"
+                       name="UserName"
+                       placeholder="Ваше ім’я"
+                       required>
+
+                <select name="Rating" required>
+
+                    <option value="">
+                        Оцінка
+                    </option>
+
+                    <option value="5">5 ★</option>
+                    <option value="4">4 ★</option>
+                    <option value="3">3 ★</option>
+                    <option value="2">2 ★</option>
+                    <option value="1">1 ★</option>
+
+                </select>
+
+                <textarea name="Text"
+                          placeholder="Ваш відгук"
+                          required>
+                </textarea>
+
+                <button type="submit">
+                    Надіслати
+                </button>
+
+            </form>
+
         </div>
 
     </div>
 
 </section>
 
-<!-- ===== BOOKING ===== -->
-
 <section id="booking">
 
     <h2>Запис на сеанс</h2>
 
-    <form class="booking-form">
+    <form method="post"
+          action="/Home/CreateBooking"
+          class="booking-form">
 
-        <input type="text" placeholder="Ваше ім’я">
+        <input type="text"
+               name="Name"
+               placeholder="Ваше ім’я"
+               required>
 
-        <input type="tel" placeholder="Номер телефону">
+        <input type="tel"
+               name="Phone"
+               placeholder="Номер телефону"
+               required>
 
-        <select>
-            <option>Оберіть майстра</option>
-            <option>Дарія</option>
-            <option>Максим</option>
-            <option>Анна</option>
-        </select>
-
-        <textarea placeholder="Опишіть ідею татуювання"></textarea>
+        <textarea name="TattooIdea"
+                  placeholder="Опишіть ідею татуювання"
+                  required>
+        </textarea>
 
         <button type="submit">
             Надіслати заявку
@@ -172,3 +198,18 @@
 <footer>
     © 2026 VOID Tattoo Studio
 </footer>
+```
+<div id="modal" class="modal" onclick="closeModal()">
+
+    <div class="modal-content" onclick="event.stopPropagation()">
+
+        <img id="modalImg" />
+
+        <div class="modal-info">
+            <h3 id="modalArtist"></h3>
+            <p id="modalDesc"></p>
+        </div>
+
+    </div>
+
+</div>

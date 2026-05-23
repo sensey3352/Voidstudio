@@ -1,154 +1,234 @@
-﻿
-<div class="sidebar">
+﻿@{
+	Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="logo">
-        VOID
-    </div>
+<head>
+	<meta charset="utf-8" />
+	<title>Панель адміністратора</title>
+	<link rel="stylesheet" href="~/css/admin.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
 
-    <div class="menu">
+<body>
+	<div class="sidebar">
 
-        <a href="#" class="active">
-            Dashboard
-        </a>
+		<div class="logo">
+			VOID
+		</div>
 
-        <a href="#">
-            Галерея
-        </a>
+		<div class="menu">
 
-        <a href="#">
-            Майстри
-        </a>
+			<a href="#" class="active">
+				Адмін
+			</a>
 
-        <a href="#">
-            Відгуки
-        </a>
+			<a href="/">
+				На сайт
+			</a>
 
-        <a href="#">
-            Записи
-        </a>
+		</div>
 
-        <a href="index.html">
-            На сайт
-        </a>
+	</div>
 
-    </div>
+	<div class="main">
 
-</div>
+		<div class="topbar">
 
-<!-- ===== MAIN ===== -->
+			<div class="title">
+				Панель
+			</div>
 
-<div class="main">
+		</div>
 
-    <div class="topbar">
+		<h2>Додати майстра</h2>
 
-        <div class="title">
-            Admin Panel
-        </div>
+		<form method="post"
+			  enctype="multipart/form-data"
+			  action="/Admin/CreateArtist">
 
-        <div class="admin">
-            Admin: VOID
-        </div>
+			<input type="text"
+				   name="Name"
+				   placeholder="Ім'я"
+				   required>
 
-    </div>
+			<input type="text"
+				   name="Style"
+				   placeholder="Стиль"
+				   required>
 
-    <!-- ===== CARDS ===== -->
+			<input type="file"
+				   name="ImageFile"
+				   required>
 
-    <div class="cards">
+			<button type="submit">
+				Додати
+			</button>
 
-        <div class="card">
-            <h3>Галерея</h3>
-            <p>
-                Додавання та редагування фото робіт.
-            </p>
-        </div>
+		</form>
 
-        <div class="card">
-            <h3>Майстри</h3>
-            <p>
-                Керування інформацією про майстрів.
-            </p>
-        </div>
+		<h2>Додати роботу</h2>
 
-        <div class="card">
-            <h3>Відгуки</h3>
-            <p>
-                Модерація відгуків клієнтів.
-            </p>
-        </div>
+		<form method="post"
+			  enctype="multipart/form-data"
+			  action="/Admin/CreateTattooWork">
 
-        <div class="card">
-            <h3>Записи</h3>
-            <p>
-                Перегляд заявок на сеанси.
-            </p>
-        </div>
+			<input type="text"
+				   name="Description"
+				   placeholder="Опис">
 
-    </div>
+			<select name="ArtistId" required>
+				<option value="">Оберіть майстра</option>
 
-    <!-- ===== BOOKINGS ===== -->
+				@foreach (var artist in Model.Artists)
+				{
+					<option value="@artist.Id">
+						@artist.Name
+					</option>
+				}
+			</select>
 
-    <div class="table-container">
+			<input type="file"
+				   name="ImageFile"
+				   required>
 
-        <div class="section-title">
-            Останні записи
-        </div>
+			<button type="submit">
+				Додати
+			</button>
 
-        <table>
+		</form>
 
-            <tr>
-                <th>Ім’я</th>
-                <th>Майстер</th>
-                <th>Дата</th>
-                <th>Дії</th>
-            </tr>
+		<h2>Роботи</h2>
 
-            <tr>
-                <td>Олена</td>
-                <td>Дарія</td>
-                <td>12.05.2026</td>
-                <td>
-                    <button class="btn edit">
-                        Edit
-                    </button>
+		<div class="works-grid">
 
-                    <button class="btn delete">
-                        Delete
-                    </button>
-                </td>
-            </tr>
+			@foreach (var work in Model.TattooWorks)
+			{
+				<div class="work-card">
 
-            <tr>
-                <td>Ігор</td>
-                <td>Максим</td>
-                <td>14.05.2026</td>
-                <td>
-                    <button class="btn edit">
-                        Edit
-                    </button>
+					<img src="@work.ImageUrl" width="150" />
 
-                    <button class="btn delete">
-                        Delete
-                    </button>
-                </td>
-            </tr>
+					<p>@work.Description</p>
 
-            <tr>
-                <td>Катерина</td>
-                <td>Анна</td>
-                <td>15.05.2026</td>
-                <td>
-                    <button class="btn edit">
-                        Edit
-                    </button>
+					<form method="post"
+						  action="/Admin/DeleteTattooWork/@work.Id">
 
-                    <button class="btn delete">
-                        Delete
-                    </button>
-                </td>
-            </tr>
+						<button type="submit">
+							Видалити
+						</button>
 
-        </table>
+					</form>
 
-    </div>
+				</div>
+			}
 
-</div>
+		</div>
+
+		<h2>Майстри</h2>
+
+		@foreach (var artist in Model.Artists)
+		{
+			<div>
+
+				<img src="@artist.ImageUrl"
+					 width="120">
+
+				<h2>@artist.Name</h2>
+
+				<p>@artist.Style</p>
+
+				<form method="post"
+					  action="/Admin/DeleteArtist/@artist.Id">
+
+					<button type="submit">
+						Видалити
+					</button>
+
+				</form>
+
+			</div>
+		}
+
+		<h2>Заявки на запис</h2>
+
+		<table>
+
+			<tr>
+				<th>Ім'я</th>
+				<th>Номер</th>
+				<th>Ідея</th>
+				<th></th>
+			</tr>
+
+			@foreach (var booking in Model.Bookings)
+			{
+				<tr>
+
+					<td>@booking.Name</td>
+
+					<td>@booking.Phone</td>
+
+					<td>@booking.TattooIdea</td>
+
+					<td>
+
+						<form method="post"
+							  action="/Admin/DeleteBooking/@booking.Id">
+
+							<button type="submit">
+								Видалити
+							</button>
+
+						</form>
+
+					</td>
+
+				</tr>
+			}
+
+		</table>
+
+		<h2>Відгуки</h2>
+
+		<table>
+
+			<tr>
+				<th>Ім'я</th>
+				<th>Оцінка</th>
+				<th>Опис</th>
+				<th></th>
+			</tr>
+
+			@foreach (var review in Model.Reviews)
+			{
+				<tr>
+
+					<td>@review.UserName</td>
+
+					<td>@review.Rating ★</td>
+
+					<td>@review.Text</td>
+
+					<td>
+
+						<form method="post"
+							  action="/Admin/DeleteReview/@review.Id">
+
+							<button type="submit">
+								Видалити
+							</button>
+
+						</form>
+
+					</td>
+
+				</tr>
+			}
+
+		</table>
+
+	</div>
+	<script src="~/js/site.js"></script>
+</body>
+</html>
