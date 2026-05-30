@@ -1,4 +1,6 @@
-﻿namespace VoidStudio.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace VoidStudio.Models
 {
     public class Booking
     {
@@ -10,6 +12,7 @@
 
         public string TattooIdea { get; set; }
 
-        public DateTime CreatedAt { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime BookingDate { get; set; }
     }
 }

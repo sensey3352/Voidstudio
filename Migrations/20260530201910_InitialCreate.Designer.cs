@@ -12,7 +12,7 @@ using VoidStudio.Data;
 namespace VoidStudio.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260519201510_InitialCreate")]
+    [Migration("20260530201910_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -79,7 +79,7 @@ namespace VoidStudio.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("CreatedAt")
+                    b.Property<DateTime>("BookingDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
@@ -107,6 +107,9 @@ namespace VoidStudio.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
                     b.Property<string>("Text")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -130,10 +133,6 @@ namespace VoidStudio.Migrations
 
                     b.Property<int>("ArtistId")
                         .HasColumnType("int");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImageUrl")
                         .IsRequired()

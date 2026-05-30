@@ -1,6 +1,23 @@
 ﻿```html id="m8x2k4"
 @using VoidStudio.Models
 @model HomeViewModel
+@if (ViewBag.Success == true)
+{
+    <div id="successPopup" class="popup-overlay">
+        <div class="popup-box">
+            <h2>Заявка відправлена!</h2>
+
+            <p>
+                Найближчим часом з вами зв'яжеться адміністратор студії.
+            </p>
+
+            <button onclick="this.parentElement.parentElement.remove()">
+                Добре
+            </button>
+        </div>
+    </div>
+}
+
 <header>
 
     <div class="navbar">
@@ -21,6 +38,7 @@
     <div class="line"></div>
 
 </header>
+
 
 <section class="home" id="home">
 
@@ -76,7 +94,7 @@
         @foreach (var work in Model.TattooWorks)
         {
             <div class="gallery-item"
-                 onclick="openModal('@work.ImageUrl', '@work.Description', '@work.Artist.Name')">
+                 onclick="openModal('@work.ImageUrl', '@work.Artist.Name')">
 
                 <img src="@work.ImageUrl" />
 
@@ -182,10 +200,97 @@
                placeholder="Номер телефону"
                required>
 
+        <div class="calendar" id="Cal" style="display:none">
+            <div class="cal-header">
+                <button type="button" onclick="changeMonth(-1)">&#8249;</button>
+                <span id="calTitle"></span>
+                <button type="button" onclick="changeMonth(1)">&#8250;</button>
+            </div>
+            <div class="cal-weekdays">
+                <span>Пн</span><span>Вт</span><span>Ср</span>
+                <span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+            </div>
+            <div class="cal-days" id="calDays"></div>
+        </div>
+
+        <input type="text" id="BookingDate" name="BookingDate"
+               placeholder="Оберіть дату" readonly required
+               onclick="toggleCal()">
+        <script>
+                    const blockedDates = @Html.Raw(
+                            System.Text.Json.JsonSerializer.Serialize(ViewBag.BlockedDates ?? new List<string>())
+                    );
+
+                    let curDate = new Date();
+                    let calYear = curDate.getFullYear();
+                    let calMonth = curDate.getMonth();
+
+                    function toggleCal() {
+                        const cal = document.getElementById('Cal');
+                        cal.style.display = cal.style.display === 'none' ? 'block' : 'none';
+                        renderCal();
+                    }
+
+                    function toDateStr(year, month, day) {
+                        return year + '-' +
+                            String(month + 1).padStart(2, '0') + '-' +
+                            String(day).padStart(2, '0');
+                    }
+
+                    function renderCal() {
+                        const months = ['Січень','Лютий','Березень','Квітень','Травень','Червень',
+                                        'Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+                        document.getElementById('calTitle').textContent = months[calMonth] + ' ' + calYear;
+
+                        const today = new Date();
+                        today.setHours(0,0,0,0);
+
+                        const firstDay = new Date(calYear, calMonth, 1).getDay();
+                        const offset = (firstDay === 0) ? 6 : firstDay - 1;
+                        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+                        let html = '';
+                        for (let i = 0; i < offset; i++) html += '<span></span>';
+                        for (let d = 1; d <= daysInMonth; d++) {
+                            const date = new Date(calYear, calMonth, d);
+                            const isPast = date < today;
+                            const dateStr = toDateStr(calYear, calMonth, d);
+                            const isBlocked = blockedDates.includes(dateStr);
+                            const cls = isPast || isBlocked ? 'disabled' : '';
+                            html += `<span class="${cls}" onclick="selectDay(${d})">${d}</span>`;
+                        }
+                        document.getElementById('calDays').innerHTML = html;
+                    }
+
+                    function changeMonth(dir) {
+                        calMonth += dir;
+                        if (calMonth > 11) { calMonth = 0; calYear++; }
+                        if (calMonth < 0)  { calMonth = 11; calYear--; }
+                        renderCal();
+                    }
+
+                    function selectDay(d) {
+                        const dateObj = new Date(calYear, calMonth, d);
+                        const dateStr = toDateStr(calYear, calMonth, d);
+                        if (blockedDates.includes(dateStr)) return;
+                        const val = String(d).padStart(2,'0') + '.' +
+                                    String(calMonth+1).padStart(2,'0') + '.' + calYear;
+                        document.getElementById('BookingDate').value = val;
+                        document.getElementById('customCal').style.display = 'none';
+                    }
+
+                    document.addEventListener('click', function(e) {
+                        const cal = document.getElementById('customCal');
+                        const input = document.getElementById('BookingDate');
+                        if (!cal.contains(e.target) && e.target !== input) {
+                            cal.style.display = 'none';
+                        }
+                    });
+        </script>
+
         <textarea name="TattooIdea"
                   placeholder="Опишіть ідею татуювання"
-                  required>
-        </textarea>
+                  required></textarea>
 
         <button type="submit">
             Надіслати заявку
@@ -198,7 +303,7 @@
 <footer>
     © 2026 VOID Tattoo Studio
 </footer>
-```
+
 <div id="modal" class="modal" onclick="closeModal()">
 
     <div class="modal-content" onclick="event.stopPropagation()">
@@ -213,3 +318,5 @@
     </div>
 
 </div>
+  
+      

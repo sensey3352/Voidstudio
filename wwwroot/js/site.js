@@ -1,4 +1,18 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+﻿const modal = document.getElementById('reviewModal');
+const openBtn = document.getElementById('openReviewModal');
+openBtn.onclick = () => {
+    modal.style.display = 'flex';
+};
+modal.onclick = (e) => {
+    if (e.target === modal)
+    { modal.style.display = 'none'; }
+}; function openModal(img, desc, artist) {
+    document.getElementById("modalImg").src = img;
+    document.getElementById("modalDesc").innerText = desc;
+    document.getElementById("modalArtist").innerText = artist;
+    document.getElementById("modal").style.display = "flex";
+}
+function closeModal()
+{
+    document.getElementById("modal").style.display = "none";
+}

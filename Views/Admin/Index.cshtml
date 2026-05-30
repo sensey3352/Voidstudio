@@ -109,8 +109,6 @@
 
 					<img src="@work.ImageUrl" width="150" />
 
-					<p>@work.Description</p>
-
 					<form method="post"
 						  action="/Admin/DeleteTattooWork/@work.Id">
 
@@ -158,6 +156,7 @@
 				<th>Ім'я</th>
 				<th>Номер</th>
 				<th>Ідея</th>
+				<th>Дата</th>
 				<th></th>
 			</tr>
 
@@ -170,6 +169,8 @@
 					<td>@booking.Phone</td>
 
 					<td>@booking.TattooIdea</td>
+
+					<td>@booking.BookingDate</td>
 
 					<td>
 

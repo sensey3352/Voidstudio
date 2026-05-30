@@ -21,7 +21,7 @@ namespace VoidStudio.Controllers
             _logger = logger;
             _context = context;
         }
-        public IActionResult Index()
+        public IActionResult Index(bool success = false)
         {
             var model = new HomeViewModel
             {
@@ -29,6 +29,17 @@ namespace VoidStudio.Controllers
                 Artists = _context.Artists.ToList(),
                 Reviews = _context.Reviews.ToList()
             };
+
+            ViewBag.Success = success;
+
+            int artistsCount = _context.Artists.Count();
+            int maxPerDay = artistsCount * 2;
+
+            ViewBag.BlockedDates = _context.Bookings
+                .GroupBy(b => b.BookingDate.Date)
+                .Where(g => g.Count() >= maxPerDay)
+                .Select(g => g.Key.ToString("yyyy-MM-dd"))
+                .ToList();
 
             return View(model);
         }
@@ -57,10 +68,12 @@ namespace VoidStudio.Controllers
         [HttpPost]
         public IActionResult CreateBooking(Booking booking)
         {
+
             _context.Bookings.Add(booking);
+
             _context.SaveChanges();
 
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", new { success = true });
         }
     }
 
