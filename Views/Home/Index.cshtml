@@ -276,12 +276,13 @@
                         const val = String(d).padStart(2,'0') + '.' +
                                     String(calMonth+1).padStart(2,'0') + '.' + calYear;
                         document.getElementById('BookingDate').value = val;
-                        document.getElementById('customCal').style.display = 'none';
+                        document.getElementById('Cal').style.display = 'none';
                     }
 
-                    document.addEventListener('click', function(e) {
-                        const cal = document.getElementById('customCal');
+                                        document.addEventListener('click', function(e) {
+                        const cal = document.getElementById('Cal');
                         const input = document.getElementById('BookingDate');
+                        if (!cal || !input) return;
                         if (!cal.contains(e.target) && e.target !== input) {
                             cal.style.display = 'none';
                         }
